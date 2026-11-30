@@ -63,7 +63,7 @@ This is the easiest way to get started. GitHub Actions will handle QR code gener
       ./setup.sh --build
       ```
       
-      - **Output directory**: `public`
+      - **Build output directory**: `dist`
       
       The build script automatically detects Cloudflare Pages environment variables:
       - **Auto-detection**: When running in Cloudflare Pages, the script automatically uses `CF_PAGES_URL` for QR code generation
@@ -80,17 +80,17 @@ This is the easiest way to get started. GitHub Actions will handle QR code gener
       - Generating HTML from recipient JSON files
       - Creating QR codes with your domain (auto-detected or custom)
       - Injecting QR codes into HTML files
-      - Preparing the `public/` directory for deployment
+      - Preparing the `dist/` directory for deployment
 
-      - **Why this matters**: Cloudflare Pages will deploy only what you put in `public/`, so generating and injecting pages in the build step keeps the repository free of generated artifacts and preserves privacy/security of scripts and configs.
+      - **Why this matters**: Cloudflare Pages and the static deployment plugin deploy only the build output in `dist/`, so generating and injecting pages in the build step keeps the repository free of generated artifacts and preserves privacy/security of scripts and configs.
    2. **GitHub Pages** (Optional):
       - Use the repository Actions workflow: go to Actions → "Deploy to GitHub Pages (Optional)" → Run workflow.
-      - The workflow will generate per-recipient HTML from `recipients/*.json`, run QR generation and injection, and upload the produced `public/` folder to GitHub Pages.
+      - The workflow will generate per-recipient HTML from `recipients/*.json`, run QR generation and injection, and upload the produced `dist/` folder to GitHub Pages.
 
 **That's it!** The Cloudflare/GitHub workflows will automatically:
 - Generate per-recipient HTML from `recipients/*.json` using `index.html` as the template
 - Generate decorated QR SVGs for each generated page and inject them between the QR markers
-- Upload the generated `public/` folder to your Pages provider (Cloudflare Pages or GitHub Pages)
+- Upload the generated `dist/` folder to your Pages provider (Cloudflare Pages or GitHub Pages)
 
 ### Option 2: Local Development Setup
 
@@ -284,17 +284,16 @@ This repository is designed to work with **Cloudflare Pages** and custom domains
 
 1. **Cloudflare Pages** (Recommended):
    - Connect your repository to Cloudflare Pages through their web GUI
-   - **Important for security**: Configure to deploy only HTML files:
-     - Build command: `mkdir public && find . -maxdepth 1 -type f -name '*.html' -print0 | xargs -0 -I {} cp -- '{}' public/`
-     - Output directory: `public`
-   - Why this matters: Cloudflare Pages will only deploy what's in the `public` folder, preventing accidental exposure of scripts, configuration files, or other repository contents
-   - Note: This same command is used in the GitHub Pages workflow (`.github/workflows/deploy-pages.yml`)
+   - **Build command**: `./setup.sh --build`
+   - **Build output directory**: `dist`
+   - The build generates recipient HTML, injects QR codes, and places only deployable HTML files in `dist/`. For Cloudflare Workers Git deployments, the included `wrangler.jsonc` points the Worker static-assets directory at `./dist`; no Worker script is needed for this static site. The deployment includes only deployable HTML, not scripts, recipient JSON, or repository configuration.
+   - Set `ROOT_DOMAIN` in the Cloudflare build environment when QR codes should use a custom domain. Otherwise, the build uses Cloudflare's `CF_PAGES_URL` when available.
    - Your lists will be available at your custom domain
 
 2. **GitHub Pages** (Optional):
    - A manual workflow is available if you prefer GitHub Pages
    - Go to Actions → "Deploy to GitHub Pages (Optional)" → Run workflow
-   - The workflow uses the same security approach: copying only HTML files to a `public` directory before deployment
+   - The workflow uploads the generated `dist` directory containing only deployable HTML files
    - Enable GitHub Pages in repository settings if needed
 
 3. **Self-hosted**:
