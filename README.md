@@ -286,7 +286,7 @@ This repository is designed to work with **Cloudflare Pages** and custom domains
    - Connect your repository to Cloudflare Pages through their web GUI
    - **Build command**: `./setup.sh --build`
    - **Build output directory**: `dist`
-   - The build generates recipient HTML, injects QR codes, and places only deployable HTML files in `dist/`. The static deployment plugin can package this directory directly without exposing scripts, recipient JSON, or repository configuration.
+   - The build generates recipient HTML, injects QR codes, and places only deployable HTML files in `dist/`. For Cloudflare Workers Git deployments, the included `wrangler.jsonc` points the Worker static-assets directory at `./dist`; no Worker script is needed for this static site. The deployment includes only deployable HTML, not scripts, recipient JSON, or repository configuration.
    - Set `ROOT_DOMAIN` in the Cloudflare build environment when QR codes should use a custom domain. Otherwise, the build uses Cloudflare's `CF_PAGES_URL` when available.
    - Your lists will be available at your custom domain
 
