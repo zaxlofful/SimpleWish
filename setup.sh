@@ -154,8 +154,8 @@ if [ "$BUILD_MODE" = true ]; then
     mkdir -p "$PUBLIC_DIR"
     # Move HTML files if they exist
     if compgen -G "*.html" > /dev/null; then
-        mv -- *.html "$PUBLIC_DIR/"
-        echo "✓ Files moved to $PUBLIC_DIR/"
+        cp -f -- *.html "$PUBLIC_DIR/"
+        echo "✓ Files copied to $PUBLIC_DIR/"
     else
         echo "⚠ No HTML files found to move"
     fi
