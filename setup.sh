@@ -18,7 +18,7 @@ fi
 
 RECIPIENTS_DIR="${RECIPIENTS_DIR:-recipients}"
 QR_OUT_DIR="${QR_OUT_DIR:-scripts/generated_qr}"
-PUBLIC_DIR="${PUBLIC_DIR:-public}"
+PUBLIC_DIR="${PUBLIC_DIR:-dist}"
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -151,6 +151,7 @@ if [ "$BUILD_MODE" = true ]; then
     
     # Step 4: Prepare public directory
     echo "Step 4/4: Preparing output directory..."
+    rm -rf -- "$PUBLIC_DIR"
     mkdir -p "$PUBLIC_DIR"
     # Move HTML files if they exist
     if compgen -G "*.html" > /dev/null; then
@@ -163,7 +164,7 @@ if [ "$BUILD_MODE" = true ]; then
     
     echo "🎉 Build complete!"
     echo ""
-    echo "Output directory: $PUBLIC_DIR"
+    echo "Static output directory: $PUBLIC_DIR"
     echo "Ready for Static Deployment"
 else
     echo "🎉 Setup complete!"
