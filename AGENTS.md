@@ -110,7 +110,7 @@ This repository includes several GitHub Actions workflows that power CI, testing
 -- `pytest.yml` — Run pytest inside the infra container. Trigger: manual or after the Build workflow completes successfully.
 -- `pr-ci.yml` — (removed) Previously provided a combined PR check; lint and test workflows now run individually on PRs.
 - `generate-qrs.yml` — Generate QR SVGs and inject them into HTML files, then commit changes. Trigger: manual or after the CI image build completes successfully. Important: this workflow reads the `ROOT_DOMAIN` repo variable/secret to build public URLs and runs inside the `simplewish-qr` container.
-- `deploy-pages.yml` — Optional, manual deployment to GitHub Pages. It intentionally copies only `*.html` to a `public/` folder before uploading to Pages. Trigger: manual (`workflow_dispatch`).
+- `deploy-pages.yml` — Optional, manual deployment to GitHub Pages. It intentionally copies only `*.html` to a `dist/` folder before uploading to Pages. Trigger: manual (`workflow_dispatch`).
 
 Notes:
 - Many workflows are written to be safe (they use container images from GHCR and `workflow_run` sequencing). If you change the image names or tags, update dependent workflows accordingly.
