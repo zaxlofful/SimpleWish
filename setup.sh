@@ -151,7 +151,6 @@ if [ "$BUILD_MODE" = true ]; then
     
     # Step 4: Prepare public directory
     echo "Step 4/4: Preparing output directory..."
-    rm -rf -- "$PUBLIC_DIR"
     mkdir -p "$PUBLIC_DIR"
     # Move HTML files if they exist
     if compgen -G "*.html" > /dev/null; then
