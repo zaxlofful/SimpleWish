@@ -30,7 +30,7 @@ while [[ $# -gt 0 ]]; do
             echo "Usage: ./setup.sh [OPTIONS]"
             echo ""
             echo "Options:"
-            echo "  --build       Run Cloudflare Pages build (generate HTML, QR codes, prepare public/)"
+            echo "  --build       Run Cloudflare Pages build (generate HTML, QR codes, prepare dist/)"
             echo "  --help, -h    Show this help message"
             echo ""
             echo "Environment variables for --build mode:"
@@ -39,7 +39,7 @@ while [[ $# -gt 0 ]]; do
             echo "                   Falls back to INSERT-DOMAIN-NAME if not set"
             echo "  RECIPIENTS_DIR   Directory with recipient JSON files (default: recipients)"
             echo "  QR_OUT_DIR       Output directory for QR SVGs (default: scripts/generated_qr)"
-            echo "  PUBLIC_DIR       Output directory for deployment (default: public)"
+            echo "  PUBLIC_DIR       Output directory for deployment (default: dist)"
             echo ""
             echo "Cloudflare Pages:"
             echo "  When running in Cloudflare Pages, CF_PAGES_URL is automatically used as ROOT_DOMAIN"
@@ -149,7 +149,7 @@ if [ "$BUILD_MODE" = true ]; then
     echo "✓ QR codes injected"
     echo ""
     
-    # Step 4: Prepare public directory
+    # Step 4: Prepare static output directory
     echo "Step 4/4: Preparing output directory..."
     mkdir -p "$PUBLIC_DIR"
     # Move HTML files if they exist
