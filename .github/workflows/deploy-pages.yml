@@ -54,7 +54,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload only HTML files from public directory
+          # Upload only generated HTML files from dist directory
           path: 'dist'
       
       - name: Deploy to GitHub Pages
