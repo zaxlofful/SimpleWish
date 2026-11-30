@@ -152,12 +152,12 @@ if [ "$BUILD_MODE" = true ]; then
     # Step 4: Prepare static output directory
     echo "Step 4/4: Preparing output directory..."
     mkdir -p "$PUBLIC_DIR"
-    # Move HTML files if they exist
+    # Copy HTML files if they exist
     if compgen -G "*.html" > /dev/null; then
         cp -f -- *.html "$PUBLIC_DIR/"
         echo "✓ Files copied to $PUBLIC_DIR/"
     else
-        echo "⚠ No HTML files found to move"
+        echo "⚠ No HTML files found to copy"
     fi
     echo ""
     
