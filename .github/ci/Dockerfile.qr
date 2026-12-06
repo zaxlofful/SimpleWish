@@ -22,9 +22,9 @@ RUN apk add --no-cache --virtual .build-deps \
 
 # Install Python deps system-wide (wheels get built here if needed)
 # Copy only requirements.txt for QR generation (minimal attack surface)
-COPY scripts/requirements.txt /tmp/
-RUN pip install --no-cache-dir -r /tmp/requirements.txt \
-  && rm /tmp/requirements.txt
+COPY scripts/requirements.lock /tmp/
+RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock \
+  && rm /tmp/requirements.lock
 
 # At this point /usr/local has Python + runtime deps system-wide installed.
 
