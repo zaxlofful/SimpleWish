@@ -83,7 +83,7 @@ fi
 # Check Python version
 if ! command -v python3 &> /dev/null; then
     echo "❌ Error: Python 3 is not installed"
-    echo "   Please install Python 3.11 or later"
+    echo "   Please install Python 3.14 or later"
     exit 1
 fi
 

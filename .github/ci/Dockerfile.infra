@@ -1,5 +1,5 @@
 # ---------- Stage 1: builder ----------
-FROM python:3.15.2-alpine AS builder
+FROM python:3.14-alpine AS builder
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 
@@ -30,7 +30,7 @@ RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock -r /tm
 
 
 # ---------- Stage 2: runtime ----------
-FROM python:3.15.2-alpine AS runtime
+FROM python:3.14-alpine AS runtime
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 
