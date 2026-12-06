@@ -1,5 +1,5 @@
 # ---------- Stage 1: builder ----------
-FROM python:3.14-alpine AS builder
+FROM python:3.15.2-alpine AS builder
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 
@@ -16,7 +16,7 @@ RUN apk add --no-cache --virtual .build-deps \
        libffi-dev \
        openssl-dev \
        pkgconfig \
-  && python -m pip install --upgrade pip setuptools==80.10.2 wheel \
+  && python -m pip install --upgrade pip setuptools wheel \
   && apk del .build-deps \
   && rm -rf /tmp/* /var/tmp/*
 
@@ -29,7 +29,7 @@ RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock \
 # At this point /usr/local has Python + runtime deps system-wide installed.
 
 # ---------- Stage 2: runtime ----------
-FROM python:3.14-alpine AS runtime
+FROM python:3.15.2-alpine AS runtime
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
 

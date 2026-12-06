@@ -6,7 +6,7 @@ on:
     branches: [ main ]
     # Only run this workflow when files that affect the CI image change
     paths:
-      - 'requirements*.txt'
+      - 'requirements*.lock'
       - '.github/workflows/build-ci-image.yml'
       - 'Dockerfile'
       - '.github/ci/**'
@@ -14,26 +14,26 @@ on:
 jobs:
   build-publish:
     name: Build and publish images
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       packages: write
       contents: read
       issues: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python for linting & tests
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.11'
+          python-version: '3.15.2'
 
       - name: Create venv and install deps for lint/tests
         run: |
           set -euo pipefail
           python -m venv .venv
           ./.venv/bin/python -m pip install --upgrade pip
-          ./.venv/bin/python -m pip install -r scripts/requirements.txt -r scripts/requirements-dev.txt
+          ./.venv/bin/python -m pip install --require-hashes -r scripts/requirements.lock -r scripts/requirements-dev.lock
 
       - name: Run flake8
         run: |
