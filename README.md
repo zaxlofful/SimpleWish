@@ -107,8 +107,8 @@ cd SimpleWish
 # Or manually set up (all platforms)
 python3 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r scripts/requirements.txt
-pip install -r scripts/requirements-dev.txt
+pip install --require-hashes -r scripts/requirements.lock
+pip install --require-hashes -r scripts/requirements-dev.lock
 
 # Run tests to verify
 python3 -m pytest
