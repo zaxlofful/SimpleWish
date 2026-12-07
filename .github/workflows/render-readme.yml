@@ -17,17 +17,17 @@ permissions:
 jobs:
   render:
     name: Render README
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.x'
+          python-version: '3.14'
 
       - name: Render README
         run: python scripts/render_readme.py
@@ -44,7 +44,7 @@ jobs:
 
       - name: Commit changes
         if: steps.git-changes.outputs.changes == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v4
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: Fix README links"
           file_pattern: "README.md"
