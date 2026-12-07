@@ -45,7 +45,7 @@ jobs:
       
       - name: Create Issue From File
         if: steps.lychee.outputs.exit_code != 0 && steps.check-existing-issue.outputs.has_existing == 'false'
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           title: Latest Bad Link Checker Report
           content-filepath: ./lychee/out.md
