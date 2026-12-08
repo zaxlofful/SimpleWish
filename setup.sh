@@ -106,6 +106,14 @@ PYTHON_VERSION=$(python3 --version | cut -d' ' -f2)
 echo "✓ Found Python $PYTHON_VERSION"
 echo ""
 
+if [ "$DEPLOY_MODE" = true ]; then
+    export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+    npx wrangler versions upload --assets=./public --name "$WORKER_NAME" --compatibility-date "$COMPATIBILITY_DATE"
+    VERSION_ID="$(python3 -c 'import json,sys; print(next(json.loads(line)["version_id"] for line in open(sys.argv[1]) if json.loads(line).get("type") == "version-upload"))' "$WRANGLER_OUTPUT_FILE_PATH")"
+    npx wrangler versions deploy --name "$WORKER_NAME" --yes --version-id "$VERSION_ID"
+    exit 0
+fi
+
 # Create virtual environment
 if [ ! -d ".venv" ]; then
     echo "Creating virtual environment..."
@@ -195,11 +203,4 @@ else
     echo "     python3 scripts/inject_qr_svg.py --svg-dir scripts/generated_qr --pattern '*.html'"
     echo ""
     echo "See README.md for more details!"
-fi
-
-if [ "$DEPLOY_MODE" = true ]; then
-    export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
-    npx wrangler versions upload --assets=./public --name "$WORKER_NAME" --compatibility-date "$COMPATIBILITY_DATE"
-    VERSION_ID="$(python3 -c 'import json,sys; print(next(json.loads(line)["version_id"] for line in open(sys.argv[1]) if json.loads(line).get("type") == "version-upload"))' "$WRANGLER_OUTPUT_FILE_PATH")"
-    npx wrangler versions deploy --name "$WORKER_NAME" --yes --version-id "$VERSION_ID"
 fi
