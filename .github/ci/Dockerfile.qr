@@ -1,7 +1,10 @@
 # ---------- Stage 1: builder ----------
-FROM python:3.14-alpine AS builder
+FROM python:3.15-alpine AS builder
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
+
+# Update Alpine packages for security fixes
+RUN apk upgrade --no-cache
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -16,7 +19,7 @@ RUN apk add --no-cache --virtual .build-deps \
        libffi-dev \
        openssl-dev \
        pkgconfig \
-  && python -m pip install --upgrade pip setuptools wheel \
+  && python -m pip install --upgrade pip 'setuptools>=84.2.1' wheel \
   && apk del .build-deps \
   && rm -rf /tmp/* /var/tmp/*
 
@@ -26,12 +29,23 @@ COPY scripts/requirements.lock /tmp/
 RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock \
   && rm /tmp/requirements.lock
 
-# At this point /usr/local has Python + runtime deps system-wide installed.
+# At this point /usr/local has Python + runtime deps system-wide installed
+# Now we get rid of the packages we will not need to reduce security footprint
+# RUN apk del \
+#     ca-certificates \
+#     ca-certificates-bundle \
+#     tzdata \
+#     ssl_client \
+#     libssl3 \
+#     libcrypto3
 
 # ---------- Stage 2: runtime ----------
-FROM python:3.14-alpine AS runtime
+FROM python:3.15-alpine AS runtime
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
+
+# Update Alpine packages for security fixes
+RUN apk upgrade --no-cache
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
