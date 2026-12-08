@@ -55,5 +55,14 @@ RUN addgroup -S ci -g 1000 \
 USER ci
 WORKDIR /home/ci
 
+# Test removing these from the final image.
+RUN apk del \
+    ca-certificates \
+    ca-certificates-bundle \
+    tzdata \
+    ssl_client \
+    libssl3 \
+    libcrypto3
+
 # Default command - container is meant to be used with GitHub Actions checkout
 CMD ["python", "--version"]
