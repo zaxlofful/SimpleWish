@@ -286,8 +286,9 @@ This repository is designed to work with **Cloudflare Pages** and custom domains
 1. **Cloudflare Pages** (Recommended):
    - Connect your repository to Cloudflare Pages through their web GUI
    - **Important for security**: Configure to deploy only HTML files:
-     - Build command: `mkdir public && find . -maxdepth 1 -type f -name '*.html' -print0 | xargs -0 -I {} cp -- '{}' public/`
-     - Output directory: `public`
+     - Build command: `./setup.sh --build`
+     - Deploy Command: `npx wrangler versions upload --assets=./public && npx wrangler versions deploy`
+     - Root directory: `/`
    - Why this matters: Cloudflare Pages will only deploy what's in the `public` folder, preventing accidental exposure of scripts, configuration files, or other repository contents
    - Note: This same command is used in the GitHub Pages workflow (`.github/workflows/deploy-pages.yml`)
    - Your lists will be available at your custom domain
