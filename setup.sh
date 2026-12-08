@@ -199,6 +199,7 @@ fi
 
 if [ "$DEPLOY_MODE" = true ]; then
     export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
-    npx wrangler versions upload --assets=./public --name $WORKER_NAME --compatibility-date $COMPATIBILITY_DATE
-    npx wrangler versions deploy --name $WORKER_NAME --yes --version-id "$(cat "$WRANGLER_OUTPUT_FILE_PATH")"
+    npx wrangler versions upload --assets=./public --name "$WORKER_NAME" --compatibility-date "$COMPATIBILITY_DATE"
+    VERSION_ID="$(python3 -c 'import json,sys; print(next(json.loads(line)["version_id"] for line in open(sys.argv[1]) if json.loads(line).get("type") == "version-upload"))' "$WRANGLER_OUTPUT_FILE_PATH")"
+    npx wrangler versions deploy --name "$WORKER_NAME" --yes --version-id "$VERSION_ID"
 fi
