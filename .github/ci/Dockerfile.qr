@@ -29,15 +29,20 @@ COPY scripts/requirements.lock /tmp/
 RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock \
   && rm /tmp/requirements.lock
 
-# At this point /usr/local has Python + runtime deps system-wide installed.
+# At this point /usr/local has Python + runtime deps system-wide installed
+# Now we get rid of the packages we will not need to reduce security footprint
+# RUN apk del \
+#     ca-certificates \
+#     ca-certificates-bundle \
+#     tzdata \
+#     ssl_client \
+#     libssl3 \
+#     libcrypto3
 
 # ---------- Stage 2: runtime ----------
 FROM python:3.15-alpine AS runtime
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
-
-# Update Alpine packages for security fixes
-RUN apk upgrade --no-cache
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -53,15 +58,6 @@ RUN addgroup -S ci -g 1000 \
 
 USER ci
 WORKDIR /home/ci
-
-# Test removing these from the final image.
-RUN apk del \
-    ca-certificates \
-    ca-certificates-bundle \
-    tzdata \
-    ssl_client \
-    libssl3 \
-    libcrypto3
 
 # Default command - container is meant to be used with GitHub Actions checkout
 CMD ["python", "--version"]
