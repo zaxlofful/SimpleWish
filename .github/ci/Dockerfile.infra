@@ -1,7 +1,10 @@
 # ---------- Stage 1: builder ----------
-FROM python:3.14-alpine AS builder
+FROM python:3.15-alpine AS builder
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
+
+# Update Alpine packages for security fixes
+RUN apk upgrade --no-caches
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -30,9 +33,12 @@ RUN pip install --require-hashes --no-cache-dir -r /tmp/requirements.lock -r /tm
 
 
 # ---------- Stage 2: runtime ----------
-FROM python:3.14-alpine AS runtime
+FROM python:3.15-alpine AS runtime
 
 SHELL ["/bin/sh", "-o", "pipefail", "-c"]
+
+# Update Alpine packages for security fixes
+RUN apk upgrade --no-caches
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
