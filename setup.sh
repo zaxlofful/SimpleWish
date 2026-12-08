@@ -34,11 +34,18 @@ while [ $# -gt 0 ]; do
             BUILD_MODE=true
             shift
             ;;
+        --deploy)
+            DEPLOY_MODE=true
+            WORKER_NAME="$2"
+            COMPATIBILITY_DATE="$3"
+            shift 3
+            ;;
         --help|-h)
             echo "Usage: ./setup.sh [OPTIONS]"
             echo ""
             echo "Options:"
             echo "  --build       Run Cloudflare Pages build (generate HTML, QR codes, prepare public/)"
+            echo "  --deploy NAME DATE  Deploy to Cloudflare Workers with the given name and compatibility date"
             echo "  --help, -h    Show this help message"
             echo ""
             echo "Environment variables for --build mode:"
@@ -188,4 +195,10 @@ else
     echo "     python3 scripts/inject_qr_svg.py --svg-dir scripts/generated_qr --pattern '*.html'"
     echo ""
     echo "See README.md for more details!"
+fi
+
+if [ "$DEPLOY_MODE" = true ]; then
+    export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+    npx wrangler versions upload --assets=./public --name $WORKER_NAME --compatibility-date $COMPATIBILITY_DATE
+    npx wrangler versions deploy --name $WORKER_NAME --yes --version-id "$(cat "$WRANGLER_OUTPUT_FILE_PATH")"
 fi
