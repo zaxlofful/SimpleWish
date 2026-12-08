@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # Setup and build script for SimpleWish
 
 set -e
@@ -20,7 +20,15 @@ RECIPIENTS_DIR="${RECIPIENTS_DIR:-recipients}"
 QR_OUT_DIR="${QR_OUT_DIR:-scripts/generated_qr}"
 PUBLIC_DIR="${PUBLIC_DIR:-public}"
 
-while [[ $# -gt 0 ]]; do
+# POSIX replacement for bash's `compgen -G`: true if DIR contains any *.EXT file
+has_files() {
+    for _f in "$1"/*."$2"; do
+        [ -e "$_f" ] && return 0
+    done
+    return 1
+}
+
+while [ $# -gt 0 ]; do
     case $1 in
         --build)
             BUILD_MODE=true
@@ -81,7 +89,7 @@ else
 fi
 
 # Check Python version
-if ! command -v python3 &> /dev/null; then
+if ! command -v python3 >/dev/null 2>&1; then
     echo "❌ Error: Python 3 is not installed"
     echo "   Please install Python 3.14 or later"
     exit 1
@@ -94,7 +102,7 @@ echo ""
 # Create virtual environment
 if [ ! -d ".venv" ]; then
     echo "Creating virtual environment..."
-    python3 -m venv .venv
+    python3 -m venv --upgrade .venv
     echo "✓ Virtual environment created"
 else
     echo "✓ Virtual environment already exists"
@@ -103,7 +111,7 @@ echo ""
 
 # Activate virtual environment and install dependencies
 echo "Installing dependencies..."
-source .venv/bin/activate
+. .venv/bin/activate
 pip install -q --upgrade pip
 pip install -q --require-hashes -r scripts/requirements.lock
 pip install -q --require-hashes -r scripts/requirements-dev.lock
@@ -129,11 +137,11 @@ if [ "$BUILD_MODE" = true ]; then
     
     # Step 1: Generate HTML for all JSON recipients
     echo "Step 1/4: Generating HTML files from recipient data..."
-    if [ -d "$RECIPIENTS_DIR" ] && compgen -G "$RECIPIENTS_DIR/*.json" > /dev/null; then
+    if [ -d "$RECIPIENTS_DIR" ] && has_files "$RECIPIENTS_DIR" json; then
         python3 scripts/generate_recipient.py --bulk --recipients-dir "$RECIPIENTS_DIR"
         echo "✓ HTML files generated"
     else
-        echo "ℹ No recipient JSON files found in $RECIPIENTS_DIR, skipping generation"
+        echo "No recipient JSON files found in $RECIPIENTS_DIR, skipping generation"
     fi
     echo ""
     
@@ -153,7 +161,7 @@ if [ "$BUILD_MODE" = true ]; then
     echo "Step 4/4: Preparing output directory..."
     mkdir -p "$PUBLIC_DIR"
     # Move HTML files if they exist
-    if compgen -G "*.html" > /dev/null; then
+    if has_files . html; then
         mv -- *.html "$PUBLIC_DIR/"
         echo "✓ Files moved to $PUBLIC_DIR/"
     else

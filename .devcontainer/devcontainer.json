@@ -4,7 +4,8 @@
 	"name": "Python 3",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"build": {
-		"dockerfile": "../.github/ci/Dockerfile.infra"
+		"dockerfile": "../.github/ci/Dockerfile.infra",
+		"context": ".."
 	},
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
