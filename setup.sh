@@ -102,12 +102,15 @@ echo ""
 # Create virtual environment
 if [ ! -d ".venv" ]; then
     echo "Creating virtual environment..."
-    python3 -m venv .venv && python3 -m venv --upgrade .venv
+    python3 -m venv .venv
     echo "✓ Virtual environment created"
 else
     echo "✓ Virtual environment already exists"
 fi
 echo ""
+
+# Upgrade virtual environment
+python3 -m venv --upgrade .venv
 
 # Activate virtual environment and install dependencies
 echo "Installing dependencies..."
