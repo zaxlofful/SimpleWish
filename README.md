@@ -105,8 +105,9 @@ cd SimpleWish
 ./setup.sh
 
 # Or manually set up (all platforms)
-python3 -m venv .venv
+python3 -m venv --upgrade .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -q --upgrade pip
 pip install --require-hashes -r scripts/requirements.lock
 pip install --require-hashes -r scripts/requirements-dev.lock
 
